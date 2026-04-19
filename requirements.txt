@@ -1,0 +1,11 @@
+# requirements.txt
+# ─────────────────────────────────────────────
+# Install all dependencies with:
+#   pip install -r requirements.txt
+# ─────────────────────────────────────────────
+
+flask>=3.0.0          # Lightweight local web server
+pywebview>=5.0.0      # Desktop window renderer (no browser needed)
+pyinstaller>=6.0.0    # Build standalone .exe (only needed for packaging)
+scikit-learn>=1.4.0   # ML: TF-IDF vectorizer + cosine similarity
+numpy>=1.26.0         # Numerical array ops (used by scikit-learn)
