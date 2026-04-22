@@ -332,7 +332,7 @@ class ChatBot:
     def __init__(self):
         self._kb = KnowledgeBase()
         self._matcher = MLResponseMatcher(self._kb)   # ML-powered matcher
-        self.bot_name = "Registrar Assistant"
+        self.bot_name = "Reggie Registrar Assistant"
 
     def get_all_faqs(self) -> list[dict]:
         """Return all FAQ questions for display in the UI quick-replies."""
@@ -353,7 +353,7 @@ class ChatBot:
 
         if any(greet in cleaned for greet in self.GREETINGS):
             return (
-                "Hello! 👋 I'm your Registrar Assistant.\n\n"
+                "Hello! 👋 I'm Reggie, your Registrar Assistant.\n\n"
                 "I can help you with enrollment requirements, document requests, "
                 "office hours, and more. What would you like to know today?"
             )
