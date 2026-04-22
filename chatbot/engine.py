@@ -22,12 +22,13 @@ import numpy as np
 # Represents a single FAQ item (OOP - Data Model)
 # ─────────────────────────────────────────────
 class FAQEntry:
-    """Encapsulates a single FAQ question-answer pair with related keywords."""
+    """Encapsulates a single FAQ question-answer pair with related keywords and steps."""
 
-    def __init__(self, question: str, answer: str, keywords: list[str]):
+    def __init__(self, question: str, answer: str, keywords: list[str], steps: list[str] = None):
         self.question = question   # The canonical question text
         self.answer = answer       # The detailed answer
         self.keywords = keywords   # Keywords used to build the ML corpus
+        self.steps = steps or []   # Step-by-step instructions
 
 
 # ─────────────────────────────────────────────
@@ -54,7 +55,14 @@ class KnowledgeBase:
                     "• <b>PSA</b> – Philippine Statistics Authority birth certificate\n\n"
                     "Please make sure all documents are original or certified true copies."
                 ),
-                keywords=["enroll enrollment requirements documents admission register Form 138 GMC PSA birth certificate new student"]
+                keywords=["enroll enrollment requirements documents admission register Form 138 GMC PSA birth certificate new student"],
+                steps=[
+                    "Prepare all required documents (GMC, Form 138, PSA).",
+                    "Go to the Admission Office for initial checking.",
+                    "Submit documents to the Registrar.",
+                    "Proceed to Cashier for payment if needed.",
+                    "Return to Registrar for final enrollment confirmation."
+                ]
             ),
             FAQEntry(
                 question="How can I request a Transcript of Records (TOR)?",
@@ -65,7 +73,16 @@ class KnowledgeBase:
                     "• Pay the fee of <b>₱65 per page</b>\n\n"
                     "Tip: Bring a valid ID and know the exact purpose of your request (e.g., employment, further studies)."
                 ),
-                keywords=["transcript records TOR request copy academic grades official document employment school records job application"]
+                keywords=["transcript records TOR request copy academic grades official document employment school records job application"],
+                steps=[
+                    "Go to the Registrar Office (avoid 12:00 PM – 1:00 PM lunch break).",
+                    "Approach the staff directly (no queue number system).",
+                    "Fill out the request form.",
+                    "Submit the form for evaluation.",
+                    "Proceed to Cashier and pay 65 pesos per page.",
+                    "Present receipt to Registrar.",
+                    "Wait for release schedule."
+                ]
             ),
             FAQEntry(
                 question="How many days does it take to release requested documents?",
@@ -73,7 +90,15 @@ class KnowledgeBase:
                     "Document requests are typically released within <b>7 business days</b> after payment and submission of requirements.\n\n"
                     "⏰ Please note that holidays and weekends are <i>not</i> counted as business days. Plan ahead to avoid delays!"
                 ),
-                keywords=["release days processing time waiting ready pickup how long document request business days"]
+                keywords=["release days processing time waiting ready pickup how long document request business days"],
+                steps=[
+                    "Submit your document request to Registrar.",
+                    "Approach the staff directly and wait for your turn.",
+                    "Pay required fees at Cashier.",
+                    "Keep your receipt and claim stub.",
+                    "Wait for 7 business days.",
+                    "Return to Registrar to claim the document."
+                ]
             ),
             FAQEntry(
                 question="What are the requirements for graduation?",
@@ -84,7 +109,14 @@ class KnowledgeBase:
                     "• <b>GMC</b> – Good Moral Character certificate\n\n"
                     "Submit these to the Registrar's Office within the deadline set each semester."
                 ),
-                keywords=["graduation graduate requirements finish complete degree Form 137 PSA GMC credentials diploma"]
+                keywords=["graduation graduate requirements finish complete degree Form 137 PSA GMC credentials diploma"],
+                steps=[
+                    "Complete all academic requirements.",
+                    "Prepare Form 137, PSA, and GMC.",
+                    "Go to Registrar (avoid 12:00 PM – 1:00 PM).",
+                    "Submit documents for evaluation.",
+                    "Wait for confirmation of graduation status."
+                ]
             ),
             FAQEntry(
                 question="How can I correct my name or personal information in school records?",
@@ -95,7 +127,15 @@ class KnowledgeBase:
                     "• Wait for verification and approval\n\n"
                     "Common corrections include: name spelling, birthdate, and gender. Ensure your PSA document matches the correction you're requesting."
                 ),
-                keywords=["correct correction name spelling misspelled spelled wrong name personal information change update edit record birthdate gender PSA amendment fix"]
+                keywords=["correct correction name spelling misspelled spelled wrong name personal information change update edit record birthdate gender PSA amendment fix"],
+                steps=[
+                    "Secure a copy of your PSA.",
+                    "Go to Registrar Office (avoid lunch break).",
+                    "Approach the staff directly.",
+                    "Request and fill out correction form.",
+                    "Submit PSA and the form.",
+                    "Wait for verification and update."
+                ]
             ),
             FAQEntry(
                 question="What are the requirements for transferring from another school?",
@@ -106,7 +146,15 @@ class KnowledgeBase:
                     "• <b>School Clearance</b> – Signed clearance document\n\n"
                     "Bring all original documents. Transferees may also need to undergo an assessment or interview depending on the program."
                 ),
-                keywords=["transfer transferee another school shifting switch schools move cross enroll Form 137 exit clearance previous school requirements"]
+                keywords=["transfer transferee another school shifting switch schools move cross enroll Form 137 exit clearance previous school requirements"],
+                steps=[
+                    "Prepare Form 137, Exit Clearance, and Clearance.",
+                    "Go to Admission Office.",
+                    "Submit documents for checking.",
+                    "Proceed to Registrar for evaluation.",
+                    "Wait for approval.",
+                    "Continue enrollment process if accepted."
+                ]
             ),
             FAQEntry(
                 question="How can I add or drop subjects?",
@@ -118,7 +166,15 @@ class KnowledgeBase:
                     "3. Submit the completed form to the Registrar before the deadline\n\n"
                     "⚠️ Adding/dropping after the deadline is generally not allowed. Monitor the school calendar closely!"
                 ),
-                keywords=["add drop subject subjects enlist change schedule adding dropping period semester form adviser instructor"]
+                keywords=["add drop subject subjects enlist change schedule adding dropping period semester form adviser instructor"],
+                steps=[
+                    "Check the official adding/dropping schedule.",
+                    "Go to Registrar within the allowed period.",
+                    "Avoid 12:00 PM – 1:00 PM lunch break.",
+                    "Approach staff directly and wait for your turn.",
+                    "Fill out add/drop form.",
+                    "Submit for approval and processing."
+                ]
             ),
             FAQEntry(
                 question="What are the office hours of the registrar?",
@@ -127,7 +183,14 @@ class KnowledgeBase:
                     "🕗 <b>Monday – Friday: 8:00 AM – 5:00 PM</b>\n\n"
                     "The office is closed on weekends and public holidays. We recommend visiting during non-peak hours (mid-morning or early afternoon) to avoid long queues."
                 ),
-                keywords=["office hours open schedule time when close closing working hours Monday Friday 8AM 5PM registrar visit"]
+                keywords=["office hours open schedule time when close closing working hours Monday Friday 8AM 5PM registrar visit"],
+                steps=[
+                    "Visit the Registrar Office between 8:00 AM – 12:00 PM or 1:00 PM – 5:00 PM.",
+                    "Take note of lunch break (12:00 PM – 1:00 PM).",
+                    "Approach the staff directly (no queue number system).",
+                    "Wait for your turn.",
+                    "Proceed with your concern."
+                ]
             ),
             FAQEntry(
                 question="Who should I contact if I have an issue with my grades?",
@@ -139,7 +202,15 @@ class KnowledgeBase:
                     "• File a formal appeal if necessary\n\n"
                     "Act promptly — grade dispute deadlines are typically set per semester."
                 ),
-                keywords=["grades grade issue problem concern wrong grade contact appeal complaint dispute class record instructor department"]
+                keywords=["grades grade issue problem concern wrong grade contact appeal complaint dispute class record instructor department"],
+                steps=[
+                    "Go to Registrar Office.",
+                    "Avoid lunch break (12:00 PM – 1:00 PM).",
+                    "Inform the staff about your concern.",
+                    "You will be directed to the Registrar College in-charge.",
+                    "Present necessary documents.",
+                    "Wait for evaluation or resolution."
+                ]
             ),
             FAQEntry(
                 question="How can I request a Certificate of Enrollment?",
@@ -150,7 +221,16 @@ class KnowledgeBase:
                     "• Specify the purpose (e.g., scholarship, employment, bank requirement)\n\n"
                     "The COE is usually released within the standard 7-business-day processing window."
                 ),
-                keywords=["certificate enrollment COE proof enrolled student scholarship bank requirement request PSA form"]
+                keywords=["certificate enrollment COE proof enrolled student scholarship bank requirement request PSA form"],
+                steps=[
+                    "Go to Registrar Office (avoid 12:00 PM – 1:00 PM).",
+                    "Approach the staff directly.",
+                    "Request Certificate of Enrollment form.",
+                    "Submit PSA and required details.",
+                    "Proceed to Cashier if payment is required.",
+                    "Present receipt to Registrar.",
+                    "Wait for release."
+                ]
             ),
         ]
 
@@ -287,7 +367,12 @@ class ChatBot:
         match = self._matcher.find_best_match(user_input)
 
         if match:
-            return f"<b>{match.question}</b>\n\n{match.answer}"
+            response = f"<b>{match.question}</b>\n\n{match.answer}"
+            if match.steps:
+                response += "\n\n<b>Steps to follow:</b>\n"
+                for i, step in enumerate(match.steps, 1):
+                    response += f"{i}. {step}\n"
+            return response
 
         return (
             "I'm sorry, I didn't quite understand that. 🤔\n\n"
