@@ -101,7 +101,7 @@ class RegistrarApp:
 
         # Step 2: Open the desktop window via pywebview
         webview.create_window(
-            title="Registrar FAQ Assistant",
+            title="Reggie Registrar Assistant",
             url=f"http://localhost:{self.SERVER_PORT}",
             width=900,
             height=680,
